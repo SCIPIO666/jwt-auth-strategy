@@ -1,10 +1,6 @@
 const authService=require('../services/authService')
 const isAuthenticated=require('../middleware/authMiddleware')
 const logger=require('../utils/logger')
-// const signUpUser = async (req, res, next) => {
-// const logInUser = (req, res) => {
-// const logOutUser = (req, res, next) => {
-
 
 async function  signUpUser(req, res, next) {
   try {
@@ -18,11 +14,26 @@ async function  signUpUser(req, res, next) {
 
 }
 
-async function  logInUser (req, res) {
-logger.info('nothing happenning here,authenticate middleware from passport runs before this,if you are seeng this login succesful ')
-  res.send('logged in')
-  
+// authController.js
+async function logInUser(req, res, next) {
+  try {
+    const { username, password } = req.body; // 1. Get data from body
+    const result = await authService.loginUser(username, password); // 2. Call function
+    
+    // Check if result is an error string or an object
+    if (typeof result === 'string') {
+      return res.status(401).send(result);
+    }
+
+    logger.info('User authenticated via JWT');
+    res.json(result); // 3. Send back the { user, token }
+  } catch (error) {
+    next(error);
+  }
 }
+
+  
+
 async function  logOutUser  (req, res,next) {
 
    req.logout((err) => {
