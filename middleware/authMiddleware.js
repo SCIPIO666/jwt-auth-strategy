@@ -13,3 +13,15 @@ const verifyToken = (req, res, next) => {
     res.status(403).json({ message: "Invalid or expired token" });
   }
 };
+
+const authorize = (requiredRole) => {
+  return (req, res, next) => {
+    // req.user was populated by your verifyToken middleware
+    if (req.user && req.user.role === requiredRole) {
+      return next();
+    }
+    res.status(403).json({ message: "Forbidden: Wrong Role" });
+  };
+};
+
+module.eports={verifyToken,authorize}

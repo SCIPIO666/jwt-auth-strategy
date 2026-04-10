@@ -8,12 +8,12 @@ const loginUser = async (username, password) => {
     return('user not found,sign up')
   }
   // ... verify password with bcrypt ...
-// authService.js
-const match = await bcrypt.compare(password, user.password); // Fixed spelling
+
+const match = await bcrypt.compare(password, user.password); 
   if(!match){
     return ('wrong password')
   }
-  // Create the "Wristband" (Token)
+  // Create  (Token)
   const token = jwt.sign(
     { id: user.id, role: user.role }, // Payload: What's inside
     process.env.JWT_SECRET,           // Secret: The "Seal"
